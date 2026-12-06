@@ -1,0 +1,282 @@
+programa
+{
+cadeia placas[10]
+inteiro ttlVagas = 10
+real vlrHora = 5.0
+
+
+funcao inteiro buscarPlaca(cadeia placa)
+{
+inteiro i
+
+para (i = 0; i < 10; i++)
+ {
+se (placas[i] == placa)
+{
+retorne i
+}
+}
+
+ retorne -1
+}
+
+   
+funcao inteiro contarOcupadas()
+{
+  inteiro i
+  inteiro ocupadas = 0
+
+  para (i = 0; i < 10; i++)
+  {
+    se (placas[i] != "")
+    {
+    ocupadas++
+}
+}
+
+retorne ocupadas
+}
+
+  
+funcao registrarEntrada() 
+{
+  cadeia placa
+  inteiro i
+  inteiro posi
+  inteiro ocup
+
+  escreva("\n~~~~Registre sua entrada~~~~\n")
+        
+  escreva("Digite a placa: ")
+        leia(placa)
+
+posi = buscarPlaca(placa)
+
+  se (posi != -1)
+  {
+    escreva("Erro seu veículo já está em nosso estacionamento.\n")
+        }
+        senao
+        {
+ ocup = contarOcupadas()
+
+  se (ocup >= ttlVagas)
+{
+    escreva("o estacionamento esta totalmente preenchido.\n")
+}
+  senao
+{
+  para (i = 0; i < 10; i++)
+{
+  se (placas[i] == "")
+{
+  placas[i] = placa
+
+    escreva("A a entrada foi registrada.\n")
+    escreva("Vaga: ", i + 1, "\n")
+
+  pare
+      }
+    }
+  }
+}
+}
+
+   
+  funcao consultarVaga()
+    {
+  cadeia placa
+  inteiro posi
+
+    escreva("\n~~~~CONSULTAR VAGA~~~~\n")
+    escreva("Digite a placa: ")
+    leia(placa)
+
+posi = buscarPlaca(placa)
+
+  se (posi != -1)
+{
+  escreva("seu veiculo foi encontrado.\n")
+  escreva("Placa: ", placas[posi], "\n")
+  escreva("Vaga: ", posi + 1, "\n")
+}
+  senao
+{
+  escreva("seu Veículo não foi encontrado.\n")
+}
+}
+
+  
+  funcao listarVeiculos()
+{
+  inteiro i
+  inteiro ocup = 0
+
+  escreva("\n~~~~VEÍCULOS ESTACIONADOS~~~~\n")
+
+  para (i = 0; i < 10; i++)
+{
+  se (placas[i] != "")
+{
+  escreva("Vaga ", i + 1, " - Placa: ", placas[i], "\n")
+  ocup++
+}
+}
+
+  se (ocup == 0)
+{
+  escreva("Nenhum veículo esta estacionado.\n")
+}
+}
+
+
+  funcao registrarSaida()
+{
+  cadeia placa
+  inteiro posi
+  inteiro hrs
+  real vlr
+
+  escreva("\n~~~~REGISTRAR SAÍDA~~~~\n")
+  escreva("Digite a placa: ")
+  leia(placa)
+
+posi = buscarPlaca(placa)
+
+  se (posi == -1)
+{
+  escreva("seu Veículo não foi encontrado.\n")
+}
+  senao
+        {
+  escreva("Quantas horas voce usou o estacionado? ")
+  leia(hrs)
+
+  se (hrs <= 0)
+{
+  escreva("A Quantidade de horas esta inválida.\n")
+  }
+  senao
+{
+vlr = hrs * vlrHora
+
+  escreva("\n~~~~COMPROVANTE~~~~\n")
+  escreva("Placa: ", placas[posi], "\n")
+  escreva("Vaga: ", posi + 1, "\n")
+  escreva("Horas: ", hrs, "\n")
+  escreva("Valor por hora: R$ ", vlrHora, "\n")
+  escreva("Total a pagar: R$ ", vlr, "\n")
+
+placas[posi] = ""
+
+  escreva("Saída registrada com sucesso.\n")
+  escreva("Vaga liberada!\n")
+  }
+ }
+}
+
+ 
+  funcao calcularCobranca()
+{
+  inteiro hrs
+  real vlr
+
+  escreva("\n~~~~CALCULAR COBRANÇA~~~~\n")
+  escreva("Informe as horas estacionadas: ")
+  leia(hrs)
+
+  se (hrs <= 0)
+{
+  escreva("As Horas estão inválidas\n")
+ }
+  senao
+{
+vlr = hrs * vlrHora
+  escreva("Valor por hora: R$ ", vlrHora, "\n")
+  escreva("Total a pagar: R$ ", vlr, "\n")
+}
+}
+
+  
+  funcao mostrarOcupacao()
+{
+  inteiro ocup
+  inteiro livres
+  real porcentagem
+
+        ocup = contarOcupadas()
+        livres = ttlVagas - ocup
+        porcentagem = ocup * 100.0 / ttlVagas
+
+  escreva("\n~~~~OCUPAÇÃO DO ESTACIONAMENTO~~~~\n")
+  escreva("Total de vagas: ", ttlVagas, "\n")
+  escreva("Vagas ocupadas: ", ocup, "\n")
+  escreva("Vagas livres: ", livres, "\n")
+  escreva("Ocupação: ", porcentagem, "%\n")
+}
+
+
+funcao inicio()
+{
+  inteiro i
+  inteiro opcao
+
+    
+        para (i = 0; i < 10; i++)
+        {
+            placas[i] = ""
+        }
+
+        faca
+        {
+  escreva("\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n")
+  escreva(" SISTEMA DE ESTACIONAMENTO\n")
+  escreva("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n")
+  escreva("1 - Registrar entrada\n")
+  escreva("2 - Consultar vaga\n")
+  escreva("3 - Listar veículos\n")
+  escreva("4 - Registrar saída\n")
+  escreva("5 - Calcular cobrança\n")
+  escreva("6 - Mostrar ocupação\n")
+  escreva("7 - Sair\n")
+  escreva("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n")
+  escreva("Escolha uma opção: ")
+            leia(opcao)
+
+  escolha (opcao)
+{
+  caso 1:
+  registrarEntrada()
+  pare
+
+  caso 2:
+  consultarVaga()
+  pare
+
+  caso 3:
+  listarVeiculos()
+  pare
+
+  caso 4:
+  registrarSaida()
+  pare
+
+  caso 5:
+  calcularCobranca()
+  pare
+
+  caso 6:
+  mostrarOcupacao()
+  pare
+
+  caso 7:
+  escreva("o sistema foi encerrado.\n")
+  pare
+
+  caso contrario:
+  escreva("A opção escolhida está invalida, tente novamente!\n")
+  }
+
+  } enquanto (opcao != 7)
+ }
+}
